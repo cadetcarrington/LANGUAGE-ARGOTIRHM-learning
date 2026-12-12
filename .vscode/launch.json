@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/Zhuanz/Documents/LANGUAGE-ARGOTIRHM-learning/luogu",
+      "program": "/Users/Zhuanz/Documents/LANGUAGE-ARGOTIRHM-learning/luogu/build/Debug/outDebug"
+    }
+  ]
+}
