@@ -18,12 +18,12 @@ int main (){
     cin.tie(nullptr);
 
     cin >> n;
-    for (int i = 0; i < n; i ++){
+    for (int i = 1; i <= n; i ++){
         cin >> a[i];
         sign[i] = i, cnt[i] = 1;
     }
     
-    for (int i = 0; i < n; i ++){
+    for (int i =1; i <= n; i ++){
         if(a[i] != i){
             int x = find(i), y = find(a[i]);
             if(x != y){
@@ -34,16 +34,16 @@ int main (){
     }
 
     int ans = 0;
-    for (int i = 0; i < n; i ++){
+    for (int i = 1; i <= n; i ++){
         ans = max(ans, cnt[i]);
     }
 
-    for (int i = 0; i < n - 1; i ++){
+    for (int i = 1; i < n; i ++){
         int xx = find(i), yy = find(i + 1);
         if(xx != yy){
             sign[xx] = yy;
-            cnt[yy] += cnt[xx];
-            ans = max(ans, cnt[yy]);
+            //cnt[yy] += cnt[xx];
+            ans = max(ans,cnt[xx] + cnt[yy]);
         }
     }
 
