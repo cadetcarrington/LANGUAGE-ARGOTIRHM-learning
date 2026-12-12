@@ -9,8 +9,8 @@ int cnt[N];
 int n;
 
 int find(int x){
-    if(a[x] != x) a[x] = find(a[x]);
-    return a[x];
+    if(sign[x] != x) sign[x] = find(sign[x]);
+    return sign[x];
 }
 
 int main (){
@@ -27,7 +27,7 @@ int main (){
         if(a[i] != i){
             int x = find(i), y = find(a[i]);
             if(x != y){
-                a[x] = y;
+                sign[x] = y;
                 cnt[y] += cnt[x];
             }
         }
@@ -41,12 +41,12 @@ int main (){
     for (int i = 0; i < n - 1; i ++){
         int xx = find(i), yy = find(i + 1);
         if(xx != yy){
-            a[xx] = yy;
+            sign[xx] = yy;
             cnt[yy] += cnt[xx];
             ans = max(ans, cnt[yy]);
         }
     }
-    
+
     cout << ans << endl;
     return 0;
 }
